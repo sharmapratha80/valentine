@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Final Boss 💘</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Comic Sans MS',cursive;}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff004c,#ff7ad9);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+}
+
+.container{z-index:10;padding:20px;}
+
+h1{
+  font-size:2.4rem;
+  font-weight:900;
+  text-shadow:4px 4px 0 #000;
+  margin-bottom:25px;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+.buttons{display:flex;gap:20px;justify-content:center;}
+
+button{
+  padding:15px 30px;
+  font-size:1.2rem;
+  font-weight:bold;
+  border:none;
+  border-radius:50px;
+}
+
+#yes{
+  background:#00ff99;
+  color:#000;
+  box-shadow:0 0 25px #00ff99;
+}
+
+#no{
+  background:#ff0033;
+  color:white;
+  position:relative;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(110vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* Result */
+#result{
+  display:none;
+  flex-direction:column;
+  gap:15px;
+}
+
+#result h2{
+  font-size:2.6rem;
+  font-weight:900;
+  color:#fff700;
+  text-shadow:4px 4px 0 #000;
+}
+
+.gif{
+  width:230px;
+  border-radius:20px;
+  box-shadow:0 0 25px black;
+}
+
+/* Graffiti */
+.graffiti{
+  position:absolute;
+  font-size:32px;
+  animation:spin 1.5s infinite linear;
+}
+
+@keyframes spin{
+  from{transform:rotate(0);}
+  to{transform:rotate(360deg);}
+}
+
+/* Confetti */
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(110vh);}
+}
+
+/* WhatsApp fake ending */
+#chat{
+  display:none;
+  position:absolute;
+  inset:0;
+  background:#111;
+  color:#fff;
+  padding:20px;
+}
+
+.bubble{
+  background:#25D366;
+  padding:12px 16px;
+  border-radius:15px;
+  margin:10px;
+  width:fit-content;
+  max-width:80%;
+  animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Audio -->
+<audio id="evil" src="https://www.myinstants.com/media/sounds/evil-laugh.mp3"></audio>
+<audio id="voice" src="https://www.myinstants.com/media/sounds/anime-wow-sound-effect.mp3"></audio>
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-dance.mp3" loop></audio>
+
+<div class="container" id="main">
+  <h1> 💖<br>WILL YOU BE MY VALENTINE?</h1>
+  <div class="buttons">
+    <button id="yes">YES 💕</button>
+    <button id="no">NO 😈</button>
+  </div>
+</div>
+
+<div class="container" id="result">
+  <h2>I KNEW YOU LOVE ME 😎💘</h2>
+  <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+</div>
+
+<div id="chat">
+  <div class="bubble">Hey 😏</div>
+  <div class="bubble">I knew you’d say YES 💖</div>
+  <div class="bubble">Now you’re officially my Valentine 💍</div>
+</div>
+
+<script>
+// Hearts
+for(let i=0;i<50;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=15+Math.random()*30+"px";
+  h.style.animationDuration=3+Math.random()*4+"s";
+  document.body.appendChild(h);
+}
+
+// NO runs away
+const no=document.getElementById("no");
+const evil=document.getElementById("evil");
+
+function run(){
+  evil.play();
+  no.style.transform=`translate(${Math.random()*220-110}px,${Math.random()*220-110}px)`;
+}
+no.addEventListener("mouseover",run);
+no.addEventListener("touchstart",run);
+
+// YES clicked
+document.getElementById("yes").onclick=()=>{
+  document.getElementById("music").play();
+  document.getElementById("voice").play();
+  document.getElementById("main").style.display="none";
+  document.getElementById("result").style.display="flex";
+  graffiti(); confetti();
+  setTimeout(showChat,4000);
+};
+
+// Graffiti
+function graffiti(){
+  const e=["🔥","💥","💖","😍","🎉","💋","🕺"];
+  for(let i=0;i<40;i++){
+    let g=document.createElement("div");
+    g.className="graffiti";
+    g.innerHTML=e[Math.floor(Math.random()*e.length)];
+    g.style.left=Math.random()*100+"vw";
+    g.style.top=Math.random()*100+"vh";
+    document.body.appendChild(g);
+  }
+}
+
+// Confetti
+function confetti(){
+  for(let i=0;i<60;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=2+Math.random()*3+"s";
+    document.body.appendChild(c);
+  }
+}
+
+// WhatsApp ending
+function showChat(){
+  document.getElementById("result").style.display="none";
+  document.getElementById("chat").style.display="block";
+}
+</script>
+
+</body>
+</html>
